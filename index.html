@@ -1,0 +1,294 @@
+<!--
+# @deepseek_1bace6+maiceng.htm
+# github.com/maiceng
+# 20260811
+# chat.deepseek.com/a/chat/s/73bcb79f-f43f-4d78-936b-d31820e850d0
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>@maiceng</title>
+  <!-- 使用系统字体与优雅的 Inter，无额外库，极简加载 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+  <style>
+    /* 全局重置 & 基调 —— 纯粹、干净、留白 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fafafa;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      color: #1e1e1e;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 主卡片 — 极简白，细腻阴影，温和圆角 */
+    .card {
+      max-width: 640px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 2.8rem 2.5rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04), 0 4px 8px rgba(0, 0, 0, 0.02);
+      transition: box-shadow 0.2s ease;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 2rem 1.5rem;
+        border-radius: 24px;
+      }
+    }
+
+    /* 头像 — 干净圆形，柔和边框 */
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #eaeef2;
+      display: block;
+      margin-bottom: 1.4rem;
+      border: 2px solid #f0f2f5;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    /* 姓名 + 头衔 */
+    .name {
+      font-size: 2rem;
+      font-weight: 550;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.2rem;
+      color: #0b0b0b;
+    }
+
+    .title {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #6b6f76;
+      margin-bottom: 1.2rem;
+      border-bottom: 1px solid #eceef0;
+      padding-bottom: 1.2rem;
+    }
+
+    /* 简介段落 — 舒服阅读 */
+    .bio {
+      font-size: 1rem;
+      color: #2d2f33;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+      max-width: 90%;
+    }
+
+    @media (max-width: 480px) {
+      .bio {
+        max-width: 100%;
+      }
+    }
+
+    /* 简约徽章式技能标签 */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.6rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .skill-tag {
+      background: #f1f3f5;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 450;
+      color: #1e2229;
+      letter-spacing: 0.01em;
+      border: 1px solid #e9ebed;
+      transition: background 0.15s;
+    }
+
+    .skill-tag:hover {
+      background: #e6e9ed;
+    }
+
+    /* 社交链接区 — 干净图标+文字，无多余装饰 */
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.8rem 2rem;
+      margin-top: 0.2rem;
+      border-top: 1px solid #edf0f2;
+      padding-top: 1.8rem;
+    }
+
+    .social-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: #2b2f36;
+      font-size: 0.95rem;
+      font-weight: 450;
+      transition: color 0.15s, transform 0.1s;
+      border-bottom: 1px solid transparent;
+      line-height: 1.4;
+    }
+
+    .social-item:hover {
+      color: #0b0b0b;
+      transform: translateY(-1px);
+    }
+
+    .social-item svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* 极简脚注 */
+    .footer-note {
+      margin-top: 2.8rem;
+      font-size: 0.8rem;
+      color: #8e959e;
+      letter-spacing: 0.02em;
+      border-top: 1px solid #f0f2f4;
+      padding-top: 1.8rem;
+      text-align: center;
+      width: 100%;
+    }
+
+    .footer-note a {
+      color: #4b515a;
+      text-decoration: none;
+      border-bottom: 1px dotted #d0d5db;
+    }
+
+    .footer-note a:hover {
+      color: #191e24;
+      border-bottom: 1px solid #4b515a;
+    }
+
+    /* 所有链接去除默认下划线，保持干净 */
+    a {
+      text-decoration: none;
+    }
+
+    /* 无额外干扰，纯粹内容 */
+    hr {
+      display: none;
+    }
+
+    /* 点缀 — 极简分隔线（已经用border代替） */
+    .divider-light {
+      opacity: 0.3;
+    }
+
+    /* 让卡片更通透 */
+    .card {
+      backdrop-filter: blur(0px);
+    }
+
+    /* 辅助排版 */
+    .spacer {
+      height: 0.2rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <!-- 头像：使用 GitHub 风格占位图，实际可替换为自己的图片链接 -->
+    <img 
+      class="avatar" 
+      src="https://github.com/octocat.png" 
+      alt="个人头像"
+      width="96" 
+      height="96"
+      loading="lazy"
+    >
+
+    <h1 class="name">你好，世界 👋</h1>
+    <div class="title">@maiceng 🚀 GitHub Pages</div>
+
+    <!-- 简介：简约而真实 -->
+    <p class="bio">
+      大城过去韶年如晨露，现在盛年如日中，未来暮年如晚霞。<br>
+      这里是日常生活琐事的思考。
+    </p>
+
+    <!-- 技能标签 — 纯文本，无图标，保持干净 -->
+    <!--
+    <div class="skills">
+      <span class="skill-tag">React</span>
+      <span class="skill-tag">Node.js</span>
+      <span class="skill-tag">TypeScript</span>
+      <span class="skill-tag">Tailwind</span>
+      <span class="skill-tag">Figma</span>
+      <span class="skill-tag">Rust</span>
+    </div>
+    -->
+
+    <!-- 社交链接：使用内联 SVG 图标，不依赖任何图标库 -->
+    <div class="social-links">
+      <!-- GitHub -->
+      <a href="https://github.com/maiceng" class="social-item" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" width="22" height="22">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.15 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.62.24 2.85.12 3.15.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        <span>GitHub</span>
+      </a>
+
+      <!-- Twitter / X       
+      <a href="#" class="social-item" aria-label="Twitter">
+        <svg viewBox="0 0 24 24" width="22" height="22">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        <span>twitter</span>
+      </a>
+      -->
+
+      <!-- LinkedIn
+      <a href="#" class="social-item" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" width="22" height="22">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        <span>linkedin</span>
+      </a>
+      -->
+
+      <!-- 个人网站 / 博客 -->
+      <a href="https://maiceng.cn" class="social-item" aria-label="个人网站">
+        <svg viewBox="0 0 24 24" width="22" height="22">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+        </svg>
+        <span>Website</span>
+      </a>
+    </div>
+    
+
+    <!-- 极简脚注：只保留最必要信息，风格统一 -->
+    <div class="footer-note">
+      <!-- 
+      <span>✦ 开源 · 创造 · 简约</span>
+      -->
+      <span>⚡ 由 GitHub Pages 驱动</span>
+      <span style="margin: 0 0.4rem;">·</span>
+      <a href="https://maiceng.com">maiceng.com</a>
+    </div>
+  </main>
+</body>
+</html>
